@@ -1,6 +1,6 @@
-# 农产品全链路追溯系统（P17）
+# 基于龙芯2K0300的农副产品免拆封预检预视溯源系统
 
-> 基于龙芯 LoongArch 2K0300 开发板的农产品产销追溯平台，实现从田间采收到消费者扫码的完整闭环追溯。
+> 基于龙芯 LoongArch 2K0300 开发板的农副产品溯源平台，通过免拆封预检预视技术实现从田间采收到消费者扫码的完整闭环溯源。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://python.org)
@@ -20,7 +20,7 @@
 ┌─────────────────────────────────┐
 │  开发板（LoongArch 2K0300）       │
 │  ┌──────────┐  ┌─────────────┐ │
-│  │ Qt5 采集  │→ │  P17 追溯   │ │
+│  │ Qt5 采集  │→ │  溯源服务   │ │
 │  │  客户端   │  │  服务:18080 │ │
 │  └──────────┘  └─────────────┘ │
 │         SSH 反向隧道             │
@@ -60,7 +60,7 @@ p17-release/
 │   ├── local_service_freeze/       # 板端采集服务冻结版（生产部署用）
 │   └── qt_tests/                   # Qt 客户端单元测试（4 个）
 │
-├── service/                        # P17 追溯核心服务（板端，端口 18080）
+├── service/                        # 溯源核心服务（板端，端口 18080）
 │   ├── laptop_traceability/
 │   │   ├── server.py               # HTTP 路由 + 追溯记录 + 管理 API
 │   │   ├── admin_pages.py          # 管理后台（产品/批次/记录管理）
@@ -153,7 +153,7 @@ p17-release/
 
 ## 快速开始
 
-### 1. 运行 P17 追溯服务（开发/测试，无需硬件）
+### 1. 运行溯源服务（开发/测试，无需硬件）
 
 ```bash
 cd service
@@ -164,7 +164,7 @@ python3 -m laptop_traceability
 ### 2. 运行测试
 
 ```bash
-# P17 追溯服务（107 个单测）
+# 溯源服务（107 个单测）
 cd service
 python3 -m unittest discover -s tests -v
 

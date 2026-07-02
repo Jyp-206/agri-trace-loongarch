@@ -495,7 +495,7 @@ def current_p17_sync(record_id: str) -> dict:
 def sync_upload_to_p17_laptop(record_id: str, kind: str) -> dict:
     record = find_record(record_id)
     if record is None:
-        raise RuntimeError("record not found before P17 upload sync: %s" % record_id)
+        raise RuntimeError("record not found before upload sync: %s" % record_id)
 
     cached = current_p17_sync(record_id)
     if cached.get("remote_record_id"):
@@ -503,7 +503,7 @@ def sync_upload_to_p17_laptop(record_id: str, kind: str) -> dict:
 
     upload_names = record_upload_names(record)
     if not upload_names:
-        raise RuntimeError("no uploaded photos found for P17 sync: %s" % record_id)
+        raise RuntimeError("no uploaded photos found for sync: %s" % record_id)
 
     files = []
     for name in upload_names:
@@ -512,10 +512,10 @@ def sync_upload_to_p17_laptop(record_id: str, kind: str) -> dict:
             continue
         path = UPLOADS / safe
         if not path.is_file():
-            raise RuntimeError("uploaded photo missing for P17 sync: %s" % path)
+            raise RuntimeError("uploaded photo missing for sync: %s" % path)
         files.append(("file", safe, content_type_for_name(safe), path.read_bytes()))
     if not files:
-        raise RuntimeError("no readable uploaded photos for P17 sync: %s" % record_id)
+        raise RuntimeError("no readable uploaded photos for sync: %s" % record_id)
 
     fields = [("record_id", record_id), ("kind", kind or record.get("kind") or "unknown")]
     if record.get("product_tag_id"):
@@ -525,13 +525,13 @@ def sync_upload_to_p17_laptop(record_id: str, kind: str) -> dict:
     body, content_type = make_multipart_body(fields, files)
     upload_status, _, upload_body = http_post_to_p17("/api/upload", body, content_type)
     if upload_status != 200:
-        raise RuntimeError("P17 upload returned HTTP %s" % upload_status)
+        raise RuntimeError("upload returned HTTP %s" % upload_status)
     try:
         upload_payload = json.loads(upload_body.decode("utf-8"))
     except Exception as exc:
-        raise RuntimeError("P17 upload returned invalid JSON: %s" % exc) from exc
+        raise RuntimeError("upload returned invalid JSON: %s" % exc) from exc
     if not upload_payload.get("ok"):
-        raise RuntimeError("P17 upload failed: %s" % upload_payload)
+        raise RuntimeError("upload failed: %s" % upload_payload)
 
     remote_record_id = str(upload_payload.get("record_id") or record_id)
     public_url = str(upload_payload.get("public_url") or "")
@@ -561,13 +561,13 @@ def recognize_record_on_p17_laptop(record_id: str, kind: str) -> dict:
         "application/json; charset=utf-8",
     )
     if status != 200:
-        raise RuntimeError("P17 recognize returned HTTP %s" % status)
+        raise RuntimeError("recognize returned HTTP %s" % status)
     try:
         result = json.loads(body.decode("utf-8"))
     except Exception as exc:
-        raise RuntimeError("P17 recognize returned invalid JSON: %s" % exc) from exc
+        raise RuntimeError("recognize returned invalid JSON: %s" % exc) from exc
     if not result.get("ok"):
-        raise RuntimeError("P17 recognize failed: %s" % result)
+        raise RuntimeError("recognize failed: %s" % result)
     append_history_event({
         "id": record_id,
         "recognition": result,
@@ -581,7 +581,7 @@ def recognize_record_on_p17_laptop(record_id: str, kind: str) -> dict:
 def sync_record_to_p17_laptop(record_id: str, kind: str, metadata: dict | None = None) -> dict:
     record = find_record(record_id)
     if record is None:
-        raise RuntimeError("record not found before P17 sync: %s" % record_id)
+        raise RuntimeError("record not found before sync: %s" % record_id)
     sync = sync_upload_to_p17_laptop(record_id, kind)
     remote_record_id = str(sync.get("remote_record_id") or record_id)
     complete_payload = {"record_id": remote_record_id, "kind": kind or "unknown"}
@@ -598,12 +598,12 @@ def sync_record_to_p17_laptop(record_id: str, kind: str, metadata: dict | None =
         "application/json; charset=utf-8",
     )
     if complete_status != 200:
-        raise RuntimeError("P17 complete returned HTTP %s" % complete_status)
+        raise RuntimeError("complete returned HTTP %s" % complete_status)
     if not png.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise RuntimeError("P17 complete did not return a PNG QR")
+        raise RuntimeError("complete did not return a PNG QR")
     public_url = complete_headers.get("x-public-url") or str(sync.get("public_url") or "")
     if not public_url.startswith("https://"):
-        raise RuntimeError("P17 public URL is not HTTPS: %s" % public_url)
+        raise RuntimeError("public URL is not HTTPS: %s" % public_url)
     return {
         "ok": True,
         "png": png,
@@ -1349,7 +1349,7 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
             try:
                 status, headers, data = http_get_to_p17(target_path)
                 self.send_bytes(status, headers.get("content-type", "application/json"), data)
-                log("GET %s proxied from P17" % target_path)
+                log("GET %s proxied from traceability service" % target_path)
             except Exception as exc:
                 log("GET %s proxy failed: %s" % (target_path, exc))
                 self.send_json(200, {"ok": True, empty_key: []})
@@ -1393,10 +1393,10 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
             if P17_SYNC_REQUIRED and not P17_LAPTOP_BASE_URL:
                 self.send_json(500, {
                     "ok": False,
-                    "stage": "P17",
+                    "stage": "traceability",
                     "error": "P17 sync is required but P17_LAPTOP_BASE_URL is not configured",
                 })
-                log("POST /upload failed: P17 sync required but base URL missing")
+                log("POST /upload failed: sync required but base URL missing")
                 return
             if P17_LAPTOP_BASE_URL:
                 try:
@@ -1404,7 +1404,7 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
                     response["p17_remote_record_id"] = sync.get("remote_record_id", "")
                     response["p17_public_url"] = sync.get("public_url", "")
                     log(
-                        "POST /upload synced to P17 laptop base=%s record_id=%s remote_record_id=%s photos=%s"
+                        "POST /upload synced to laptop traceability base=%s record_id=%s remote_record_id=%s photos=%s"
                         % (
                             P17_LAPTOP_BASE_URL,
                             record_id,
@@ -1413,12 +1413,12 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
                         )
                     )
                 except Exception as exc:
-                    log("POST /upload P17 sync failed: %s" % exc)
+                    log("POST /upload upload sync failed: %s" % exc)
                     if P17_SYNC_REQUIRED:
                         self.send_json(502, {
                             "ok": False,
-                            "stage": "P17",
-                            "error": "P17 upload sync failed: %s" % exc,
+                            "stage": "traceability",
+                            "error": "upload sync failed: %s" % exc,
                         })
                         return
                     response["p17_sync_error"] = str(exc)
@@ -1443,8 +1443,8 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
                 if P17_SYNC_REQUIRED:
                     self.send_json(502, {
                         "ok": False,
-                        "stage": "P17",
-                        "error": "P17 recognize sync failed: %s" % exc,
+                        "stage": "traceability",
+                        "error": "recognize sync failed: %s" % exc,
                     })
                     log("POST /api/recognize failed: %s" % exc)
                     return
@@ -1498,10 +1498,10 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
             if P17_SYNC_REQUIRED and not P17_LAPTOP_BASE_URL:
                 self.send_json(500, {
                     "ok": False,
-                    "stage": "P17",
+                    "stage": "traceability",
                     "error": "P17 sync is required but P17_LAPTOP_BASE_URL is not configured",
                 })
-                log("POST /complete failed: P17 sync required but base URL missing")
+                log("POST /complete failed: sync required but base URL missing")
                 return
 
             if P17_LAPTOP_BASE_URL:
@@ -1512,7 +1512,7 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
                     qr_mode = "p17-laptop"
                     remote_record_id = sync.get("remote_record_id", "")
                     log(
-                        "POST /complete synced to P17 laptop base=%s record_id=%s remote_record_id=%s payload=%s photos=%s"
+                        "POST /complete synced to laptop traceability base=%s record_id=%s remote_record_id=%s payload=%s photos=%s"
                         % (
                             P17_LAPTOP_BASE_URL,
                             record_id,
@@ -1522,12 +1522,12 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
                         )
                     )
                 except Exception as exc:
-                    log("POST /complete P17 sync failed: %s" % exc)
+                    log("POST /complete upload sync failed: %s" % exc)
                     if P17_SYNC_REQUIRED:
                         self.send_json(502, {
                             "ok": False,
-                            "stage": "P17",
-                            "error": "P17 sync failed: %s" % exc,
+                            "stage": "traceability",
+                            "error": "upload sync failed: %s" % exc,
                         })
                         return
                     qr_payload = build_qr_payload(record_id)
@@ -1630,8 +1630,8 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
             if P17_SYNC_REQUIRED:
                 self.send_json(502, {
                     "ok": False,
-                    "stage": "P17",
-                    "error": "P17 product confirmation sync failed: %s" % exc,
+                    "stage": "traceability",
+                    "error": "product confirmation sync failed: %s" % exc,
                 })
                 log("POST /api/records/%s/product-confirmation failed: %s" % (record_id, exc))
                 return
@@ -1639,13 +1639,13 @@ class BoardLocalHandler(BaseHTTPRequestHandler):
             log("POST /api/records/%s/product-confirmation failed: %s" % (record_id, exc))
             return
         if status != 200:
-            self.send_json(502, {"ok": False, "error": "P17 product confirmation returned HTTP %s" % status})
+            self.send_json(502, {"ok": False, "error": "product confirmation returned HTTP %s" % status})
             log("POST /api/records/%s/product-confirmation returned HTTP %s" % (record_id, status))
             return
         try:
             result = json.loads(response_body.decode("utf-8"))
         except Exception as exc:
-            self.send_json(502, {"ok": False, "error": "P17 product confirmation returned invalid JSON: %s" % exc})
+            self.send_json(502, {"ok": False, "error": "product confirmation returned invalid JSON: %s" % exc})
             log("POST /api/records/%s/product-confirmation invalid JSON: %s" % (record_id, exc))
             return
         append_history_event({

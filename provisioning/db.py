@@ -1,4 +1,4 @@
-"""SQLite database layer for the P17 provisioning service.
+"""设备注册服务的 SQLite 数据层。
 
 Zero pip dependencies — Python 3.12 stdlib only (sqlite3).
 """

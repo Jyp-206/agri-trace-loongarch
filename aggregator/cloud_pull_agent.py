@@ -220,7 +220,7 @@ def _ensure_package_importable() -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="P17 cloud-side pull mirror agent")
+    parser = argparse.ArgumentParser(description="cloud-side pull mirror agent")
     parser.add_argument("--once", action="store_true")
     args = parser.parse_args()
 

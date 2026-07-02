@@ -5,13 +5,13 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
 export P17_LOCAL_CONFIG_FILE="${P17_LOCAL_CONFIG_FILE:-$SCRIPT_DIR/p17_local_config.sh}"
 if [ -f "$P17_LOCAL_CONFIG_FILE" ]; then
-  echo "Loading local P17 config: $P17_LOCAL_CONFIG_FILE"
+  echo "Loading local config: $P17_LOCAL_CONFIG_FILE"
   set -a
   # shellcheck disable=SC1090
   source "$P17_LOCAL_CONFIG_FILE"
   set +a
 else
-  echo "Local P17 config not found, using process environment and template fallback."
+  echo "Local config not found, using process environment and template fallback."
   echo "To enable DeepSeek automatically, copy p17_local_config.example.sh to p17_local_config.sh."
 fi
 
@@ -26,7 +26,7 @@ export P17_PORT="${P17_PORT:-18080}"
 export P17_DATA_DIR="${P17_DATA_DIR:-$SCRIPT_DIR/data}"
 export PYTHONPATH="$SCRIPT_DIR${PYTHONPATH:+:$PYTHONPATH}"
 
-echo "Starting P17 laptop traceability service"
+echo "Starting laptop traceability service"
 echo "Local URL:  http://127.0.0.1:$P17_PORT"
 echo "Public URL: $P17_PUBLIC_BASE_URL"
 echo "Data dir:   $P17_DATA_DIR"

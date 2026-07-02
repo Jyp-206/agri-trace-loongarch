@@ -29,7 +29,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "Checking P17 demo health: $health_url"
+echo "Checking traceability service health: $health_url"
 curl -fsS --max-time "${P17_HEALTH_TIMEOUT:-8}" "$health_url" -o "$tmp_file"
 
 python3 - "$tmp_file" <<'PY'

@@ -51,7 +51,7 @@ run() {
   fi
 }
 
-echo "=== P17 板端全本地化部署 ==="
+echo "=== 溯源系统板端全本地化部署 ==="
 echo "模式: $([ $APPLY -eq 1 ] && echo '执行' || echo '预览 (加 --apply 执行)')"
 echo "板端: root@$BOARD_IP"
 echo "VPS:  $VPS_IP ($VPS_DOMAIN)"
@@ -63,7 +63,7 @@ if [ "$APPLY" -eq 1 ]; then
   echo "  OK"
 fi
 
-echo "[2/7] 部署 P17 代码到板端..."
+echo "[2/7] 部署溯源系统代码到板端..."
 run ssh "root@${BOARD_IP}" "mkdir -p /root/project/p17_laptop_traceability/laptop_traceability/data"
 if [ "$APPLY" -eq 1 ]; then
   if command -v rsync >/dev/null 2>&1; then
@@ -98,7 +98,7 @@ else
   echo "+ scp board-tunnel-watchdog.service + .sh -> 板端"
 fi
 
-echo "[5/7] 修改 board-local-demo.env 指向本地 P17..."
+echo "[5/7] 修改 board-local-demo.env 指向本地溯源服务..."
 run ssh "root@${BOARD_IP}" "sed -i 's|P17_LAPTOP_BASE_URL=.*|P17_LAPTOP_BASE_URL=http://127.0.0.1:18080|' /root/project/preView_board_local_demo_freeze/board-local-demo.env"
 
 echo "[6/7] SSH 密钥配置..."

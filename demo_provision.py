@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-P17 设备首次接入验证脚本
+溯源系统设备首次接入验证脚本
 用途: 验证"新设备通过一次性令牌自动注册并接入服务器"的完整闭环。
 运行: python3 /root/project/demo_provision.py
 
@@ -68,7 +68,7 @@ def pick_token():
     return lines[0]
 
 # -----------------------------------------------------------------------------
-print("P17 设备首次接入验证 — 完整闭环 (令牌注册 → 接入 → 清理)")
+print("溯源系统设备首次接入验证 — 完整闭环 (令牌注册 → 接入 → 清理)")
 
 device_id = None
 
@@ -158,7 +158,7 @@ try:
     info("4a. 子域名 HTTPS 可达: %s" % public_url)
     try:
         get(public_url + "/api/status", timeout=6)
-        ok("子域名返回 200, P17 服务响应正常")
+        ok("子域名返回 200, 溯源服务响应正常")
     except urllib.error.HTTPError as e:
         if e.code == 502:
             ok("子域名路由正常 (502 表示通配符证书有效且 nginx 路由存在; "

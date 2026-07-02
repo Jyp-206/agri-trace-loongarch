@@ -31,7 +31,7 @@ sh ./status_board_local_service.sh || true
 
 echo "===== one-key start complete ====="
 if [ -n "${P17_LAPTOP_BASE_URL:-}" ]; then
-    echo "P17 laptop sync target: $P17_LAPTOP_BASE_URL"
+    echo "溯源服务同步目标: $P17_LAPTOP_BASE_URL"
     echo "Printed QR will use the public URL returned by the laptop service."
 else
     echo "Open from phone: http://192.168.1.24:8080/view"

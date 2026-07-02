@@ -1,6 +1,6 @@
-# P17 追溯服务
+# 溯源服务
 
-P17 核心后端服务（Python 3.12，零 pip 依赖，纯标准库），运行在 LoongArch 开发板上（端口 18080）。
+溯源系统核心后端服务（Python 3.12，零 pip 依赖，纯标准库），运行在 LoongArch 开发板上（端口 18080）。
 
 ## 运行
 
@@ -163,7 +163,7 @@ GET /view?id=<record_id>
 
 ## Next Integration Step
 
-The laptop service is ready as the public traceability target. The next P17 step is to connect the accepted board-side P16 flow to it without breaking the local loop:
+The laptop service is ready as the public traceability target. The next step is to connect the accepted board-side P16 flow to it without breaking the local loop:
 
 - keep board snapshot, print, and local fallback on the board;
 - sync completed front/back records to the laptop service;

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Tunnel watchdog: restart SSH reverse tunnel only when the VPS reverse port
-# cannot reach local P17. Public HTTPS can fail in nginx/CDN without the SSH
+# cannot reach local traceability service. Public HTTPS can fail in nginx/CDN without the SSH
 # tunnel being broken, so do not use the public URL as the restart signal.
 
 LOCAL_URL="http://127.0.0.1:18080"

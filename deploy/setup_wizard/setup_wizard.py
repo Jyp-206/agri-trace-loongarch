@@ -2,7 +2,7 @@
 """Board Setup Wizard — First-boot configuration service.
 
 Runs on port 8888 (LAN only). When the board has no /etc/p17/setup.complete
-sentinel, this service starts instead of P17+tunnel. It presents a web UI
+sentinel, this service starts instead of the traceability service+tunnel. It presents a web UI
 for the manufacturer to configure VPS connection, admin password, etc.
 
 After successful configuration and validation, it:
@@ -10,7 +10,7 @@ After successful configuration and validation, it:
 2. Generates SSH keypair if not present
 3. Tests SSH tunnel connectivity
 4. Writes /etc/p17/setup.complete sentinel
-5. Enables and starts P17 + tunnel services
+5. Enables and starts traceability service + tunnel services
 
 Zero pip dependencies — Python 3.12 stdlib only.
 """
@@ -226,7 +226,7 @@ def write_tunnel_service(config: dict) -> None:
     """Write board-ssh-tunnel.service with actual VPS IP."""
     service = (
         "[Unit]\n"
-        "Description=SSH reverse tunnel to VPS for P17 public HTTPS access\n"
+        "Description=SSH reverse tunnel to VPS for public HTTPS access\n"
         "After=network-online.target board-p17-traceability.service\n"
         "Wants=network-online.target\n"
         "StartLimitIntervalSec=0\n\n"

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-# 部署 P17 云端汇聚服务(形态甲)到 VPS。
+# 部署云端汇聚服务(形态甲)到 VPS。
 # 结构照搬 10_vps_provisioning/deploy_provision.sh, 但:
 #   * 建低权限用户 p17agg + 独立数据目录 /var/lib/p17-aggregator;
 #   * 随服务一同 ship 07 的 laptop_traceability 包(渲染兜底页, 与板端逐像素一致);

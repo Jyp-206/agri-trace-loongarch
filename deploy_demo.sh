@@ -112,7 +112,7 @@ if [ "$SKIP_BOARD" -eq 0 ]; then
 fi
 
 if [ "$SKIP_HEALTH" -eq 0 ]; then
-  echo "Running local P17 health check"
+  echo "Running local traceability service health check"
   run "$P17_DIR/check_p17_demo_health.sh"
 fi
 

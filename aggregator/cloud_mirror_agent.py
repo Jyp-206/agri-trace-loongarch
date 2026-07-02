@@ -172,7 +172,7 @@ def sync_once(sync_url: str, token: str, data_dir: Path, timeout: float) -> bool
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="P17 board→cloud mirror agent")
+    parser = argparse.ArgumentParser(description="board→cloud mirror agent")
     parser.add_argument("--once", action="store_true", help="sync a single time then exit")
     args = parser.parse_args()
 

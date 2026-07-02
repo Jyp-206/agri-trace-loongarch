@@ -23,7 +23,7 @@ echo "[2/7] 配置 SSH 允许反向隧道..."
 if ! grep -q "^GatewayPorts clientspecified" /etc/ssh/sshd_config; then
   cat >> /etc/ssh/sshd_config << 'SSHEOF'
 
-# P17 板端反向隧道配置
+# 板端反向隧道配置
 GatewayPorts clientspecified
 ClientAliveInterval 5
 ClientAliveCountMax 3

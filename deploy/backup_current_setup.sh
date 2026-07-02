@@ -11,7 +11,7 @@ echo "备份目录: $BACKUP_DIR"
 
 mkdir -p "$BACKUP_DIR/board" "$BACKUP_DIR/laptop"
 
-echo "[1/4] 备份笔记本 P17 配置..."
+echo "[1/4] 备份笔记本溯源服务配置..."
 cp -f "$ROOT_DIR/07_laptop_traceability_service/p17_local_config.cmd" "$BACKUP_DIR/laptop/" 2>/dev/null || true
 cp -f "$ROOT_DIR/07_laptop_traceability_service/p17_local_config.example.sh" "$BACKUP_DIR/laptop/" 2>/dev/null || true
 
@@ -41,7 +41,7 @@ ssh root@BOARD_IP "sed -i 's|P17_LAPTOP_BASE_URL=.*|P17_LAPTOP_BASE_URL=http://1
 ssh root@BOARD_IP "systemctl restart board-local-demo.service board-local-client.service"
 ```
 
-## 3. 笔记本重新启动 P17 + ngrok
+## 3. 笔记本重新启动溯源服务 + ngrok
 
 ```bat
 cd /d "D:\竞赛\本地化系统\07_laptop_traceability_service"

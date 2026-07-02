@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P17 one-time-token provisioning API.
+"""设备一次性令牌注册 API。
 
 Listens only on 127.0.0.1; nginx terminates HTTPS and proxies here.
 POST /api/provision {token, pubkey, device_name} -> registers a device:
@@ -256,7 +256,7 @@ def main():
     conn.close()
 
     httpd = ThreadingHTTPServer((args.host, args.port), ProvisionHandler)
-    sys.stderr.write("P17 provisioning API on %s:%d\n" % (args.host, args.port))
+    sys.stderr.write("provisioning API on %s:%d\n" % (args.host, args.port))
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

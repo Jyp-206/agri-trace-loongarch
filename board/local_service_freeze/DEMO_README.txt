@@ -7,17 +7,17 @@ Purpose:
   Manual demo package for:
   local P12_3 service -> Qt client -> camera preview -> front photo -> flip -> back photo -> upload -> real QR -> phone scan /view -> records -> reset.
 
-P17 laptop public traceability mode:
+溯源服务联网同步模式：
   The Qt client should still point to the board local service:
     server_base_url=http://127.0.0.1:8080
-  The board local service keeps camera snapshot and raw USB printing local, but when /complete is called it can sync the current front/back photos to the laptop P17 service and return the laptop public QR PNG.
+  The board local service keeps camera snapshot and raw USB printing local, but when /complete is called it can sync the current front/back photos to the laptop traceability service and return the laptop public QR PNG.
 
   Current verified laptop LAN URL:
     http://192.168.1.16:18080
   Current verified public QR base URL is configured on the laptop service:
     https://YOUR-STABLE-PUBLIC-URL
 
-  Start P17 sync mode manually:
+  Start sync mode manually:
     P17_LAPTOP_BASE_URL=http://192.168.1.16:18080 P17_SYNC_REQUIRED=1 ./onekey_start_board_local_demo.sh
 
   In this mode the printed QR must point to the public ngrok HTTPS URL returned by the laptop service, not to 192.168.x.x.
@@ -55,7 +55,7 @@ Acceptance checklist:
   - Qt LCD camera preview appears.
   - Front photo -> flip -> back photo -> upload works.
   - complete returns a real QR and Qt displays it.
-  - In P17 mode, complete syncs to laptop and returns a public QR.
+  - In sync mode, complete syncs to laptop and returns a public QR.
   - Phone scans QR from LCD/print using mobile data.
   - Public /view page opens and shows both uploaded photos.
   - records query works.
@@ -65,7 +65,7 @@ Known limits:
   - DP26/CUPS is not used.
   - /print uses GP-2120TU TSPL raw printing on /dev/usb/lp0.
   - QR URL IP may change when hotspot/network changes.
-  - P17 ngrok free URL can change when the tunnel restarts; do not print official labels until the current public URL is verified by phone mobile data.
+  - ngrok free URL can change when the tunnel restarts; do not print official labels until the current public URL is verified by phone mobile data.
   - If board IP changes, start service with:
       P12_3_PUBLIC_BASE_URL=http://<board-ip>:8080 ./onekey_start_board_local_demo.sh
   - If the camera snapshot fails with libpng/GLIBC errors, run:

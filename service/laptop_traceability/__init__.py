@@ -1,2 +1,2 @@
-"""Laptop-hosted traceability service for the P17 competition workflow."""
+"""农副产品免拆封预检预视溯源系统 — 笔记本/板端追溯服务模块。"""
 

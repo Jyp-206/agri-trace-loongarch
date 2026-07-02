@@ -3471,7 +3471,7 @@ def main() -> None:
     require_strong_admin_password(config)
     server = create_http_server(config)
     host, port = server.server_address
-    server.store.log(f"P17 laptop traceability service listening on http://{host}:{port}")
+    server.store.log(f"laptop traceability service listening on http://{host}:{port}")
     server.store.log(f"public_base_url={server.store.config.public_base_url}")
     try:
         server.serve_forever()

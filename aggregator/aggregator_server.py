@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """云端权威汇聚服务 (实施计划 模块2, 形态甲)。
 
-多租户版 P17: 接收各龙芯开发板异步推送的溯源事件 + 照片, 建立全网单一权威库,
+溯源系统云端汇聚模块: 接收各龙芯开发板异步推送的溯源事件 + 照片, 建立全网单一权威库,
 并在板端/隧道异常时作为 nginx backup 兜底渲染扫码页。常态下扫码页仍由板端渲染
 (与系统简介自洽), 本服务为纯增量兜底层。
 
@@ -918,7 +918,7 @@ def create_server(config: AggregatorConfig) -> ReusableThreadingHTTPServer:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="P17 cloud aggregator service")
+    parser = argparse.ArgumentParser(description="cloud aggregator service")
     parser.add_argument("--host", default=None)
     parser.add_argument("--port", type=int, default=None)
     args = parser.parse_args()
@@ -937,7 +937,7 @@ def main() -> None:
 
     server = create_server(config)
     host, port = server.server_address
-    print("P17 cloud aggregator listening on http://%s:%d" % (host, port), flush=True)
+    print("cloud aggregator listening on http://%s:%d" % (host, port), flush=True)
     print("data_dir=%s domain=*.%s" % (config.data_dir, config.public_domain_suffix), flush=True)
     try:
         server.serve_forever()

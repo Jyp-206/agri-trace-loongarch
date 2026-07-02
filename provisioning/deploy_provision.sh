@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eu
 
-# Deploy the P17 provisioning system to the VPS.
+# Deploy the provisioning system to the VPS.
 # Run AFTER the wildcard cert *<YOUR_DOMAIN> exists.
 VPS="${VPS:-root@<YOUR_VPS_IP>}"
 SRC="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
