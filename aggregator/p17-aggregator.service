@@ -1,0 +1,24 @@
+[Unit]
+Description=P17 cloud authoritative aggregator (form-A fallback + cross-device query)
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=p17agg
+Group=p17agg
+WorkingDirectory=/opt/p17-aggregator
+EnvironmentFile=/etc/p17-aggregator/aggregator.env
+ExecStart=/usr/bin/python3 /opt/p17-aggregator/aggregator_server.py --host 127.0.0.1 --port 19091
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/p17-aggregator
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

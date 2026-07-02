@@ -1,0 +1,13 @@
+[Unit]
+Description=P17 cloud-side pull mirror timer (every 5 min)
+
+[Timer]
+# 开机后 1 分钟首拉, 之后每 5 分钟跑一次 p17-cloud-pull.service。
+OnBootSec=1min
+OnUnitActiveSec=5min
+# 错过的周期(如 VPS 休眠/重启)在恢复后补跑一次。
+Persistent=true
+Unit=p17-cloud-pull.service
+
+[Install]
+WantedBy=timers.target

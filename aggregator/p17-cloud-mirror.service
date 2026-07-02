@@ -1,0 +1,15 @@
+[Unit]
+Description=P17 board-to-cloud mirror agent (additive; ships 07 snapshot to cloud aggregator)
+After=network-online.target board-p17-traceability.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/project/bancai_fuwu
+EnvironmentFile=/root/project/bancai_fuwu/cloud-mirror.env
+ExecStart=/usr/bin/python3 /root/project/bancai_fuwu/cloud_mirror_agent.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

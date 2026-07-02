@@ -1,0 +1,27 @@
+[Unit]
+Description=P17 cloud-side pull mirror (one-shot; pulls board 07 snapshot via reverse tunnel into local /sync)
+After=network-online.target p17-aggregator.service
+Wants=network-online.target
+# 仅在本机汇聚服务在跑时才有意义(拉到的整库要喂给它的 /sync)。
+Requires=p17-aggregator.service
+
+[Service]
+Type=oneshot
+User=p17agg
+Group=p17agg
+WorkingDirectory=/opt/p17-aggregator
+EnvironmentFile=/etc/p17-aggregator/cloud-pull.env
+# --once: 拉一次即退出(退出码 0=同步成功, 1=本轮失败); 周期由配套 .timer 驱动。
+ExecStart=/usr/bin/python3 /opt/p17-aggregator/cloud_pull_agent.py --once
+# 单轮失败不应让 timer 单元进入 failed 而停摆; 下个周期自然重试。
+SuccessExitStatus=0 1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/lib/p17-aggregator
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

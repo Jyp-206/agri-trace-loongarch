@@ -1,0 +1,14 @@
+[Unit]
+Description=Tunnel health watchdog - restarts SSH tunnel on public endpoint failure
+After=board-ssh-tunnel.service
+Requires=board-ssh-tunnel.service
+
+[Service]
+Type=simple
+EnvironmentFile=/root/project/zhuisu_fuwu/board-p17.env
+ExecStart=/bin/sh /root/project/zhuisu_fuwu/board-tunnel-watchdog.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

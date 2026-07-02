@@ -1,0 +1,70 @@
+# ── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ── 虚拟环境 ─────────────────────────────────────────────
+.venv/
+venv/
+ENV/
+env/
+
+# ── 运行时数据（不入仓库） ──────────────────────────────────
+data/uploads/
+data/generated/
+data/logs/
+data/pending_scans.json
+*.jsonl
+*.log
+
+# ── 密钥与环境变量（只入 .example，不入真实文件） ───────────────
+*.env
+!*.env.example
+board-p17.env
+aggregator.env
+cloud-mirror.env
+cloud-pull.env
+demo_tokens.txt
+
+# ── SQLite 数据库运行时文件 ────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+# 示例数据库保留（文件名含 .example 的）
+!*.db.example
+
+# ── macOS / Windows 系统文件 ──────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── pytest 缓存 ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Qt 构建产物 ───────────────────────────────────────────
+board/qt_client/p16_double_side_build/preView
+board/qt_client/p16_double_side_build/*.o
+board/qt_client/p16_double_side_build/Makefile
+board/qt_client/p16_double_side_build/*.moc
+board/qt_client/p16_double_side_build/moc_*
+board/qt_client/p16_double_side_build/qrc_*
+
+# ── 备份/临时文件 ─────────────────────────────────────────
+*.tmp
+*.bak
+*.orig

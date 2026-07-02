@@ -1,0 +1,22 @@
+[Unit]
+Description=P17 one-time-token provisioning API
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/p17-provision
+ExecStart=/usr/bin/python3 /opt/p17-provision/provision_server.py --host 127.0.0.1 --port 19090
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/p17-provision /var/lock /home/tunnel/.ssh /etc/nginx/p17-devices.d
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

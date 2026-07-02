@@ -1,0 +1,26 @@
+[Unit]
+Description=SSH reverse tunnel to VPS for P17 public HTTPS access
+After=network-online.target board-p17-traceability.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/bin/sh -c 'curl -sf -m 3 http://127.0.0.1:18080/api/status >/dev/null'
+ExecStart=/usr/bin/ssh -N -T \
+    -o ExitOnForwardFailure=yes \
+    -o ServerAliveInterval=5 \
+    -o ServerAliveCountMax=4 \
+    -o StrictHostKeyChecking=accept-new \
+    -o ConnectTimeout=30 \
+    -o TCPKeepAlive=no \
+    -o BatchMode=yes \
+    -i /root/.ssh/vps_tunnel_key \
+    -R 127.0.0.1:18080:127.0.0.1:18080 \
+    tunnel@VPS_IP_HERE
+Restart=always
+RestartSec=3
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

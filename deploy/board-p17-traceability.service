@@ -1,0 +1,21 @@
+[Unit]
+Description=P17 Traceability Service (board-local)
+After=network.target
+Before=board-local-demo.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/project/p17_laptop_traceability
+EnvironmentFile=/root/project/p17_laptop_traceability/board-p17.env
+Environment=PYTHONPATH=/root/project/p17_laptop_traceability
+ExecStartPre=/bin/sh -c 'mkdir -p /root/project/p17_traceability_data/logs'
+ExecStartPre=/bin/sh -c 'ntpdate -u ntp.aliyun.com 2>/dev/null || ntpdate -u pool.ntp.org 2>/dev/null || true'
+ExecStart=/usr/bin/python3 -m laptop_traceability.server
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+StandardOutput=append:/root/project/p17_traceability_data/logs/p17_stdout.log
+StandardError=append:/root/project/p17_traceability_data/logs/p17_stderr.log
+
+[Install]
+WantedBy=multi-user.target

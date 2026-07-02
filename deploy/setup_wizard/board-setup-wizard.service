@@ -1,0 +1,14 @@
+[Unit]
+Description=First-boot setup wizard for P17 traceability device
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/etc/p17/setup.complete
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /root/project/zhuisu_fuwu/setup_wizard.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
